@@ -1,0 +1,579 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-yellow: #FFD60A;
+    --primary-red: #ff4458;
+    --bg-light: #f5f5f7;
+    --text-dark: #1a1a1a;
+    --text-gray: #6b6b6b;
+    --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.phone-container {
+    width: 100%;
+    max-width: 390px;
+    height: 844px;
+    background: var(--bg-light);
+    border-radius: 50px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Status Bar */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 28px;
+    background: white;
+}
+
+.time {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.status-icons {
+    display: flex;
+    gap: 5px;
+    font-size: 12px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px 15px;
+    background: white;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    font-size: 24px;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+.filter-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: none;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    background: #e5e5e7;
+}
+
+/* Cards Container */
+.cards-container {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    padding: 0 16px;
+}
+
+.card {
+    position: absolute;
+    width: calc(100% - 32px);
+    height: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: grab;
+    transition: transform 0.1s ease;
+    box-shadow: var(--card-shadow);
+    background: white;
+}
+
+.card:active {
+    cursor: grabbing;
+}
+
+.card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.card-overlay.like {
+    background: rgba(76, 217, 100, 0.7);
+}
+
+.card-overlay.dislike {
+    background: rgba(255, 68, 88, 0.7);
+}
+
+.card-overlay svg {
+    width: 100px;
+    height: 100px;
+    stroke: white;
+    stroke-width: 4;
+}
+
+/* Image Indicators */
+.image-indicators {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background: white;
+    width: 24px;
+    border-radius: 4px;
+}
+
+/* Property Info */
+.property-info {
+    padding: 16px 20px;
+    background: white;
+    margin: 12px 16px;
+    border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.property-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.tag {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.area-tag {
+    background: var(--primary-yellow);
+    color: var(--text-dark);
+}
+
+.rooms-tag {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.property-address {
+    color: var(--text-gray);
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.property-price {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 16px;
+    background: white;
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.action-btn {
+    flex: 1;
+    height: 56px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    border-radius: 16px;
+}
+
+.action-btn:hover {
+    background: var(--bg-light);
+}
+
+.action-btn:active {
+    transform: scale(0.95);
+}
+
+.dislike-btn svg {
+    stroke: var(--text-gray);
+}
+
+.dislike-btn:hover svg {
+    stroke: var(--primary-red);
+}
+
+.btn-divider {
+    width: 2px;
+    height: 40px;
+    background: var(--bg-light);
+    border-radius: 1px;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 10px 0 30px;
+    border-top: 1px solid #eee;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-gray);
+    font-size: 10px;
+    gap: 4px;
+    transition: all 0.2s ease;
+}
+
+.nav-item.active {
+    color: var(--primary-red);
+}
+
+.nav-item:hover {
+    color: var(--text-dark);
+}
+
+.nav-item svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* Filter Modal */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: flex-end;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    width: 100%;
+    background: white;
+    border-radius: 24px 24px 0 0;
+    padding: 24px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.close-modal {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: var(--bg-light);
+    border-radius: 50%;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-group {
+    margin-bottom: 20px;
+}
+
+.filter-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.range-inputs input {
+    flex: 1;
+    padding: 14px 16px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: border-color 0.2s ease;
+}
+
+.range-inputs input:focus {
+    outline: none;
+    border-color: var(--primary-yellow);
+}
+
+.range-inputs span {
+    color: var(--text-gray);
+}
+
+.room-options, .deal-options {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.room-btn, .deal-btn {
+    padding: 12px 18px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    background: white;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.room-btn.active, .deal-btn.active {
+    background: var(--primary-yellow);
+    border-color: var(--primary-yellow);
+}
+
+.room-btn:hover, .deal-btn:hover {
+    border-color: var(--primary-yellow);
+}
+
+.apply-filters-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary-yellow);
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s ease;
+}
+
+.apply-filters-btn:hover {
+    background: #e6c009;
+}
+
+/* Match Modal */
+.match-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 200;
+}
+
+.match-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.match-content {
+    text-align: center;
+    padding: 40px;
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.match-overlay.active .match-content {
+    transform: scale(1);
+}
+
+.match-title {
+    font-size: 48px;
+    color: white;
+    margin-bottom: 10px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.match-subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.match-property {
+    margin-bottom: 30px;
+}
+
+.match-property img {
+    width: 150px;
+    height: 150px;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+.match-property p {
+    color: white;
+    font-weight: 600;
+}
+
+.match-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: all 0.2s ease;
+}
+
+.chat-btn {
+    background: white;
+    color: var(--text-dark);
+}
+
+.continue-btn {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.match-btn:hover {
+    transform: scale(1.02);
+}
+
+/* No More Cards */
+.no-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-gray);
+    text-align: center;
+    padding: 40px;
+}
+
+.no-cards-icon {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.no-cards h3 {
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+/* Responsive */
+@media (max-width: 430px) {
+    body {
+        padding: 0;
+    }
+    
+    .phone-container {
+        border-radius: 0;
+        height: 100vh;
+        max-width: 100%;
+    }
+}
